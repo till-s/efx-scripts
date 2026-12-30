@@ -79,7 +79,9 @@ here=os.path.dirname(os.path.abspath(__file__))
 if 0 == len(here):
   here = '.'
 
-# generate GitVersionPkg.vhd in project directory; the efx_hook.sh
+# generate GitVersionPkg.vhd in project directory; the efx_hook.sh uses
+# the same directory and the file must exist for the tool to even start
+# running...
 proj_dir=os.path.dirname(os.path.abspath(project_xml))
 
 os.system('{}/update_git_version_pkg.sh -d {}'.format(here, proj_dir))
