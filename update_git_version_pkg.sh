@@ -28,7 +28,7 @@ done
 f="$pkgdnam/$pkgfnam"
 ver="00000000"
 
-if git diff-index --quiet HEAD -- || [ "${force}XX" == "yesXX" ] ; then
+if [ -z "$(git status -uno --porcelain)" ] || [ "${force}XX" == "yesXX" ] ; then
   ver=`git rev-parse --short=8 HEAD`
 else
   echo "HEAD seems to be dirty; using version 00000000"
