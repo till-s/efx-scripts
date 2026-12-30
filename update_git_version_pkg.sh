@@ -34,6 +34,14 @@ else
   echo "HEAD seems to be dirty; using version 00000000"
 fi
 
+if [ -f "$f" ] ; then
+  oldver=$(sed -n 's/^.*constant *GIT_VERSION_C.*:= *x["]\([^"]*\)["].*/\1/p' "$f")
+  if [ "${ver}" = "${oldver}" ] ; then
+    echo "$f already up to date"
+    exit 0
+  fi
+fi
+
 mkdir -p "$pkgdnam"
 
 echo "-- AUTOMATICALLY GENERATED; DO NOT EDIT"                                 >  $f
