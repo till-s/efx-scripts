@@ -2,10 +2,10 @@
 import glob
 import re
 
-def getProjectXml():
+def getProjectXml(pattern='*.xml'):
   # Must be run from the project directory
   projmatch = None
-  for xml in glob.glob( '*.xml' ): 
+  for xml in glob.glob( pattern ): 
     m = re.match( '^([^.]*)[.]xml$', xml )
     if not m is None:
       if not projmatch is None:

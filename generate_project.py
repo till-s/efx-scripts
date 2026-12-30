@@ -19,12 +19,24 @@ import re
 import glob
 import os
 import sys
+import getopt
 import pprint
 import shutil
 from   lxml import etree as ET
 import defaultProject
 
-project_xml, project_name = defaultProject.getProjectXml()
+xmlpatt='*.xml'
+
+opts, args = getopt.getopt(sys.argv[1:], "hp:")
+for o in opts:
+  if (o[0] == "-h"):
+    print("usage: {} [-h] -p project.xml".format(sys.argv[0]))
+    sys.exit(0)
+  elif (o[0] == "-p"):
+    xmlpatt = o[1]
+
+
+project_xml, project_name = defaultProject.getProjectXml(xmlpatt)
 
 # Tell python where to get Interface Designer's API package
 try:
@@ -67,4 +79,7 @@ here=os.path.dirname(os.path.abspath(__file__))
 if 0 == len(here):
   here = '.'
 
-os.system(here+'/update_git_version_pkg.sh')
+# generate GitVersionPkg.vhd in project directory; the efx_hook.sh
+proj_dir=os.path.dirname(os.path.abspath(project_xml))
+
+os.system('{}/update_git_version_pkg.sh -d {}'.format(here, proj_dir))
